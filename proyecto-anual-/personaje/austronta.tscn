@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://chsiwidmn6p4v"]
+
+[ext_resource type="PackedScene" uid="uid://mx43i6cyb8rq" path="res://personaje/astronauta_astronaut.glb" id="1_e10ll"]
+[ext_resource type="Script" uid="uid://dw87bqev1bocg" path="res://personaje/austronta.gd" id="1_mnuow"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6akdb"]
+height = 1.8022461
+
+[node name="player" type="CharacterBody3D"]
+script = ExtResource("1_mnuow")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="FAB converted" parent="MeshInstance3D" instance=ExtResource("1_e10ll")]
+transform = Transform3D(-0.05059291, 0, 0.99871933, 0, 1, 0, -0.99871933, 0, -0.05059291, 0, 1.4792132, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09887695, 0)
+shape = SubResource("CapsuleShape3D_6akdb")
+
+[node name="pivote" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.98783803, 0.15548629, 0, -0.15548629, 0.98783803, 0, 2.6701703, 5.0823917)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="pivote"]
+
+[node name="Camera3D" type="Camera3D" parent="pivote/SpringArm3D"]

@@ -1,0 +1,54 @@
+[gd_scene load_steps=12 format=3 uid="uid://5pukb7l40v2p"]
+
+[ext_resource type="Texture2D" uid="uid://cj2qvew8ocplq" path="res://personaje/SUELO.jpg" id="1_n8k1s"]
+[ext_resource type="PackedScene" uid="uid://chsiwidmn6p4v" path="res://personaje/austronta.tscn" id="2_8piie"]
+[ext_resource type="PackedScene" uid="uid://c0femqb2i02ku" path="res://scenes/BaseEnemy.tscn" id="3_f7icw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pl5ag"]
+albedo_texture = ExtResource("1_n8k1s")
+
+[sub_resource type="BoxMesh" id="BoxMesh_hq1av"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r72i6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4e5gt"]
+render_priority = -1
+albedo_texture = SubResource("CompressedTexture2D_r72i6")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hq1av"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xkyvt"]
+
+[sub_resource type="Sky" id="Sky_4e5gt"]
+sky_material = SubResource("ProceduralSkyMaterial_xkyvt")
+
+[sub_resource type="Environment" id="Environment_pl5ag"]
+background_mode = 2
+sky = SubResource("Sky_4e5gt")
+
+[node name="mundo" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(61, 0, 0, 0, 1, 0, 0, 0, 55, 0.9141369, -0.27547693, 0.0078577995)
+material_override = SubResource("StandardMaterial3D_pl5ag")
+mesh = SubResource("BoxMesh_hq1av")
+surface_material_override/0 = SubResource("StandardMaterial3D_4e5gt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_hq1av")
+
+[node name="player" parent="." instance=ExtResource("2_8piie")]
+transform = Transform3D(0.92574525, 0, 0.37814775, 0, 1, 0, -0.37814775, 0, 0.92574525, 0.884264, 2.2068207, 7)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pl5ag")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.21643965, 0.976296, 0, -0.976296, 0.21643965, -4.394705, 1.0227988, -2.4010086)
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("3_f7icw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.051462173, 2.59799, -13.438259)
+velocidad = 30.0
